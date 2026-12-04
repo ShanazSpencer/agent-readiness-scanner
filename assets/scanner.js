@@ -618,6 +618,9 @@ function animateNumber(id, target) {
     if (p < 1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
+  // Browsers pause animation frames in background tabs: make sure the real score
+  // is always shown, even if the visitor switched tabs while the scan ran.
+  setTimeout(() => { el.textContent = target; }, dur + 100);
 }
 
 /* ---------- Form handling ---------- */
