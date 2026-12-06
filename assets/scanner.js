@@ -18,7 +18,7 @@ const CHECKS = [
   // Discoverability — 25 pts
   { id: "robots",     cat: "discoverability", weight: 6,  label: "robots.txt present",                  hint: "Agents respect robots — missing = invisible by default." },
   { id: "bots",       cat: "discoverability", weight: 8,  label: "AI bot policy declared",              hint: "Explicit GPTBot / ClaudeBot / PerplexityBot rules." },
-  { id: "llmstxt",    cat: "discoverability", weight: 6,  label: "llms.txt file",                        hint: "Emerging standard for instructing LLMs how to use your content." },
+  { id: "llmstxt",    cat: "discoverability", weight: 0,  label: "llms.txt file (not scored)",           hint: "Optional. Google says its AI search does not need one, so it never changes your score." },
   { id: "sitemap",    cat: "discoverability", weight: 5,  label: "sitemap.xml",                         hint: "Lets agents index everything you offer." },
 
   // Structured data — 25 pts
@@ -169,9 +169,9 @@ async function checkLLMSTxt(base) {
     return { state: "unknown", detail: proxyErrorDetail(r.reason, "fetch /llms.txt") };
   }
   if (r.ok && r.text && r.text.trim().length > 20 && !/<html/i.test(r.text)) {
-    return { state: "pass", detail: `llms.txt found (${r.text.length} bytes).` };
+    return { state: "info", detail: `llms.txt found (${r.text.length} bytes). Optional, so it does not change your score.` };
   }
-  return { state: "fail", detail: "No /llms.txt served. Add one — it's the cheapest agent-readiness win." };
+  return { state: "info", detail: "No /llms.txt. That is fine: Google says its AI search does not use it, so it does not change your score." };
 }
 
 async function checkSitemap(base) {
@@ -548,6 +548,7 @@ function scoreAndRender(results) {
 
       const ptsHtml = r.state === "pass"    ? `${c.weight} / ${c.weight} pts`
                     : r.state === "warn"    ? `${(c.weight * 0.5).toFixed(1)} / ${c.weight} pts`
+                    : r.state === "info"    ? `Not scored`
                     : r.state === "unknown" ? `— / ${c.weight} pts <span style="opacity:.7;">(excluded)</span>`
                     :                         `0 / ${c.weight} pts`;
 
@@ -568,8 +569,8 @@ function scoreAndRender(results) {
   });
 }
 
-function stateLabel(s) { return { pass: "Pass", warn: "Partial", fail: "Fail", unknown: "Unknown" }[s] || s; }
-function stateColor(s) { return { pass: "var(--emerald)", warn: "var(--amber)", fail: "var(--ruby)", unknown: "var(--muted)" }[s] || "var(--muted)"; }
+function stateLabel(s) { return { pass: "Pass", warn: "Partial", fail: "Fail", unknown: "Unknown", info: "Optional" }[s] || s; }
+function stateColor(s) { return { pass: "var(--emerald)", warn: "var(--amber)", fail: "var(--ruby)", unknown: "var(--muted)", info: "var(--muted)" }[s] || "var(--muted)"; }
 
 function verdictFor(score) {
   if (score >= 80) return {
