@@ -379,6 +379,7 @@ button { font-family: inherit; cursor: pointer; }
 .dot-fail    { background: var(--ruby); }
 .dot-warn    { background: var(--amber); }
 .dot-unknown { background: var(--muted); }
+.dot-info    { background: var(--muted); }
 
 .check-label { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 16px; color: var(--ink); }
 .check-hint  { font-size: 14px; color: var(--muted); margin-top: 3px; }
