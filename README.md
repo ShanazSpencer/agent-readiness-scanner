@@ -81,7 +81,7 @@ The heavy weights sit on MCP (12 pts), JSON-LD (10 pts), machine-readable pricin
 - Browser-side scanning is fragile. Sites behind Cloudflare Bot Management or aggressive anti-bot protection return empty, and Agentrex marks those checks as `fail` even when we genuinely can't tell.
 - JavaScript-rendered sites (SPAs) won't show their structured data because we read raw HTML, not the rendered DOM. v2 will fix this with a headless-browser fetcher.
 - The public CORS proxy is rate-limited.
-- This is a _diagnostic_, not a definitive audit. For the line-by-line fix list with implementation templates, book the [AEO-REX Agent Readiness Audit](https://aeo-rex.com).
+- This is a _diagnostic_, not a definitive audit. To have the problems fixed for you, book a free call about an [AgentRex build](https://aeo-rex.com/agentrex/).
 
 ## Roadmap
 
