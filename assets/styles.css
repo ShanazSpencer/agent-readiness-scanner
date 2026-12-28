@@ -392,6 +392,28 @@ button { font-family: inherit; cursor: pointer; }
 }
 .check-points { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin-top: 4px; font-weight: 600; }
 
+/* ---------- Email me my results ---------- */
+.email-panel {
+  margin-top: 40px; padding: 32px; border-radius: 16px;
+  background: var(--card-bg); border: 2px solid var(--blue);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px;
+}
+@media (min-width: 900px) { .email-panel { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px 40px; } .email-msg { grid-column: 2; } }
+.email-headline { margin: 0 0 8px; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.1; font-weight: 900; letter-spacing: -0.02em; color: var(--ink); }
+.email-sub { margin: 0; font-size: 17px; line-height: 1.55; color: var(--ink-soft); }
+.email-form > label:first-child { display: block; margin-bottom: 8px; font-size: 16px; font-weight: 700; color: var(--ink); }
+.email-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.email-row input { flex: 1 1 240px; min-width: 0; min-height: 54px; padding: 0 16px; font: 500 17px var(--font-sans); color: var(--ink); background: var(--bg); border: 1.5px solid #6b7890; border-radius: 10px; }
+.email-row .btn-primary { flex: 0 1 auto; min-height: 54px; }
+.email-tick { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; font-size: 16px; line-height: 1.45; color: var(--ink); cursor: pointer; }
+.email-tick input { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: var(--blue); }
+.email-note { margin: 12px 0 0; font-size: 15px; color: var(--ink-soft); }
+.email-note a { color: var(--blue-link); }
+.email-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.email-msg { margin: 0; font-size: 17px; font-weight: 700; color: var(--emerald); }
+.email-msg:empty { display: none; }
+.email-msg.is-error { color: var(--ruby); }
+
 /* ---------- CTA panel (dark band, matches main site treatment) ---------- */
 .cta-panel {
   margin-top: 56px; border-radius: 16px; padding: 36px;

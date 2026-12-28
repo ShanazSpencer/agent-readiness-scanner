@@ -424,6 +424,9 @@ async function runScan(url) {
 }
 
 /* ---------- Scoring + render ---------- */
+// The last finished scan, for "Email me my results".
+let lastScan = null;
+
 function scoreAndRender(results) {
   const catTotals       = { discoverability: 0, structured: 0, access: 0, transaction: 0 };
   const catMax          = { discoverability: 0, structured: 0, access: 0, transaction: 0 };
@@ -449,6 +452,9 @@ function scoreAndRender(results) {
   const totalMax   = Object.values(catMax).reduce((a, b) => a + b, 0);
   const scoreFloor = unknownCount > 7 || totalMax === 0;
   const overall    = scoreFloor ? null : Math.round((totalGot / totalMax) * 100);
+
+  lastScan = { website: "", score: overall, checks: {} };
+  CHECKS.forEach(c => { if (results[c.id]) lastScan.checks[c.id] = results[c.id].state; });
 
   // Overall score number
   const scoreEl = document.getElementById("overallScore");
@@ -656,6 +662,8 @@ document.getElementById("scanForm").addEventListener("submit", async (e) => {
   try {
     const results = await runScan(url);
     scoreAndRender(results);
+    lastScan.website = raw;
+    resetEmailForm();
     document.getElementById("resultsSection").classList.remove("hidden");
     setTimeout(() => {
       document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -665,5 +673,69 @@ document.getElementById("scanForm").addEventListener("submit", async (e) => {
   } finally {
     btn.disabled = false;
     btn.innerHTML = "Run free scan &nbsp;→";
+  }
+});
+
+/* ---------- Email me my results ----------
+   Optional. Only the check ids, their states and the score are sent; the words
+   in the email are written on the server. */
+const EMAIL_ENDPOINT = "https://aeo-rex.com/.netlify/functions/agentrex_results";
+const EMAIL_FAILED = "Sorry, that did not send. Please try again, or email shanazbegum@aeo-rex.com";
+
+function emailMessage(text, isError) {
+  const el = document.getElementById("emailMsg");
+  el.textContent = text;
+  el.classList.toggle("is-error", !!isError);
+}
+
+function resetEmailForm() {
+  document.getElementById("emailForm").classList.remove("hidden");
+  emailMessage("", false);
+}
+
+document.getElementById("emailForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const input = document.getElementById("emailInput");
+  const email = input.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    emailMessage("Please check your email address.", true);
+    input.focus();
+    return;
+  }
+  if (!lastScan) { emailMessage("Please run the scan first.", true); return; }
+
+  const btn = document.getElementById("emailBtn");
+  btn.disabled = true;
+  btn.textContent = "Sending…";
+  emailMessage("", false);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 25000);
+  try {
+    const r = await fetch(EMAIL_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email,
+        website: lastScan.website,
+        score: lastScan.score,
+        checks: lastScan.checks,
+        marketing_consent: document.getElementById("emailConsent").checked ? "yes" : "no",
+        agx_hp: document.getElementById("emailHp").value
+      }),
+      signal: ctrl.signal
+    });
+    const data = await r.json().catch(() => ({}));
+    if (r.ok && data.ok) {
+      document.getElementById("emailForm").classList.add("hidden");
+      emailMessage("Sent. Check your inbox, and your junk folder just in case.", false);
+    } else {
+      emailMessage(data.error || EMAIL_FAILED, true);
+    }
+  } catch (err) {
+    emailMessage(EMAIL_FAILED, true);
+  } finally {
+    clearTimeout(timer);
+    btn.disabled = false;
+    btn.textContent = "Email my results";
   }
 });
