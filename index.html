@@ -158,6 +158,26 @@
         <div id="checksList"></div>
       </div>
 
+      <!-- Optional. The score is never held back behind an email address. Saved by aeo-rex.com
+           (netlify/functions/agentrex_results.js), because that site holds the email keys. -->
+      <div class="email-panel">
+        <div class="email-copy">
+          <h3 id="emailTitle" class="email-headline">Email me my results</h3>
+          <p class="email-sub">Keep a copy of your score and see what needs work, in plain English.</p>
+        </div>
+        <form id="emailForm" class="email-form" aria-labelledby="emailTitle" novalidate>
+          <label for="emailInput">Your email address</label>
+          <div class="email-row">
+            <input id="emailInput" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@yourbusiness.co.uk" />
+            <button type="submit" id="emailBtn" class="btn-primary">Email my results</button>
+          </div>
+          <label class="email-tick"><input id="emailConsent" type="checkbox" /> <span>Also send me tips and offers from AEO-REX. Optional, stop any time.</span></label>
+          <input id="emailHp" class="email-hp" type="text" name="agx_hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <p class="email-note">Shanaz gets a copy too, so she can answer your questions. <a href="https://aeo-rex.com/privacy-policy">Privacy policy</a></p>
+        </form>
+        <p id="emailMsg" class="email-msg" role="status" aria-live="polite"></p>
+      </div>
+
       <div id="pricing" class="cta-panel reveal delay-4">
         <div class="cta-grid">
           <div class="cta-copy">
@@ -249,7 +269,7 @@
           <span class="chev">›</span>
         </summary>
         <div class="faq-body">
-          Honestly? Most SMEs don't need this <em>yet</em>. But OpenAI's Agentic Commerce Protocol shipped with Stripe, Perplexity Shopping is live, and Google, Anthropic and Shopify are all pushing agent-driven purchase flows. The businesses that quietly get ready in 2026 will dominate the category in 2027.
+          It's early, so getting ready now puts you ahead. Meta's assistant Muse has been able to shop and book for people in the UK since 24 November 2026, and it asks before every purchase. Others are still catching up: ChatGPT's own checkout only works in the US for now. The same clear facts that let an AI buy from you also help it find you and describe you correctly today.
         </div>
       </details>
       <details class="faq-item">
